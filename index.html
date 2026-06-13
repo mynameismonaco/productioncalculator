@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculator for charcoal production time and average output.">
+    <title>Калькулятор производства древесного угля</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <label class="language-control">
+          <span data-i18n="languageLabel">Язык</span>
+          <span class="select-shell select-shell-language">
+            <select id="language-select" aria-label="Язык интерфейса">
+              <option value="ru">Русский</option>
+              <option value="uk">Українська</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+          </span>
+        </label>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <h1 id="page-title" data-i18n="title">Калькулятор производства древесного угля</h1>
+          <p data-i18n="instruction">
+            Выберите тип и влажность древесины, затем укажите доступный объем в кубических метрах.
+          </p>
+        </section>
+
+        <section class="calculator-card" aria-label="Калькулятор">
+          <div class="selection-grid">
+            <label class="form-field">
+              <span class="field-label" data-i18n="woodLabel">Тип древесины</span>
+              <span class="select-shell">
+                <select id="wood-type"></select>
+              </span>
+            </label>
+
+            <label class="form-field">
+              <span class="field-label" data-i18n="moistureLabel">Влажность древесины</span>
+              <span class="select-shell">
+                <select id="moisture"></select>
+              </span>
+            </label>
+          </div>
+
+          <div class="calculation-lines" aria-live="polite">
+            <div class="calculation-line input-line">
+              <div>
+                <label class="line-label" for="wood-input" data-i18n="woodInputLabel">Количество древесины</label>
+                <p class="line-hint" data-i18n="woodInputHint">Можно вводить дробные значения, например 4,5</p>
+              </div>
+              <div class="unit-input">
+                <input
+                  id="wood-input"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  value="9"
+                  aria-describedby="input-error"
+                >
+                <span data-i18n="cubicUnit">м³</span>
+              </div>
+            </div>
+
+            <div class="calculation-line result-line">
+              <span class="line-label" data-i18n="timeLabel">Необходимый срок производства</span>
+              <strong id="production-time">1 день</strong>
+            </div>
+
+            <div class="calculation-line result-line result-line-accent">
+              <span class="line-label" data-i18n="outputLabel">Средний выход древесного угля</span>
+              <strong><span id="charcoal-output">1,30</span> <small data-i18n="tonUnit">т</small></strong>
+            </div>
+          </div>
+
+          <p class="input-error" id="input-error" role="alert"></p>
+          <p class="disclaimer" data-i18n="disclaimer">Все данные и результаты расчетов являются приблизительными.</p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
